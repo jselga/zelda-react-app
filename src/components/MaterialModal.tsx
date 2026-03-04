@@ -41,7 +41,8 @@ export default function MaterialModal({
                     {material?.cooking_effect}
                   </p>
                   <p>
-                    <b>♥️</b> {material?.hearts_recovered}
+                    {(material?.hearts_recovered ?? 0) == 0 ? (
+                    <b>💔</b>):(<b>♥️</b>)} {material?.hearts_recovered}
                   </p>
                   <p>
                     <b>Lugares Comunes: </b>{" "}
