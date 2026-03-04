@@ -4,7 +4,7 @@ type Props = {
   materials: Material[];
 }
 
-export function MaterialList({ materials }: Props) {
+export default function MaterialList({ materials }: Props) {
   return (
     <div>
 
