@@ -1,22 +1,47 @@
 import { useState } from "react";
 import MaterialGrid from "./components/MaterialGrid";
 import MaterialModal from "./components/MaterialModal";
-// import { MaterialList } from "./components/MaterialList";
 import { useMaterials } from "./hooks/useMaterials";
 import type { Material } from "./types/materials";
 
 function App() {
   const { materials, loading, error } = useMaterials();
-  const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(null);
+  const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(
+    null,
+  );
+  const [modalMode, setModalMode] = useState<"view" | "edit" | "create" | null>(
+    null,
+  );
+
   return (
     <div>
       <h1>Zelda BOTW Materials</h1>
+      <button
+        className="btn btn-primary mb-3"
+        onClick={() => {
+          setSelectedMaterial(null);
+          setModalMode("create");
+        }}
+      >
+        Nou material
+      </button>
       {loading && <p>Loading...</p>}
       {error && <p style={{ color: "red" }}>{error}</p>}
-      {/* <MaterialList materials={materials} /> */}
-      <MaterialGrid materials={materials} onSelect={setSelectedMaterial}/>
+      <MaterialGrid
+        materials={materials}
+        onSelect={(material) => {
+          setSelectedMaterial(material);
+          setModalMode("view");
+        }}
+      />
       {selectedMaterial && (
-        <MaterialModal material={selectedMaterial} onClose={()=>setSelectedMaterial(null)}/>)}
+        <MaterialModal
+          material={selectedMaterial}
+          mode={modalMode}
+          onClose={() => setSelectedMaterial(null)}
+          onRequestEdit={() => setModalMode("edit")}
+        />
+      )}
     </div>
   );
 }
