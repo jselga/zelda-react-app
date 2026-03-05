@@ -1,7 +1,11 @@
+import axios from 'axios';
+import type { MaterialFormData } from '../schemas/materialSchema';
 import type { Material } from '../types/materials';
 import { zeldaapi } from './zeldaApi';
 
-
+type CreateMaterialPayload = MaterialFormData & {
+  category: string;
+};
 export const getMaterials = async (): Promise<Material[]> => {
     try {
         const response = await zeldaapi.get<Material[]>(`/materials`);
@@ -20,4 +24,23 @@ export const getMaterial = async (id: string): Promise<Material> => {
         throw error;
     }
 };
+export const createMaterial = async (material:CreateMaterialPayload): Promise<Material> => {
+   try {
+    const res = await zeldaapi.post(`/materials`, material);
+    return res.data;
+  } catch (err: unknown) {
+    if (axios.isAxiosError(err)) {
+      console.log("AXIOS ERROR status:", err.response?.status);
+      console.log("AXIOS ERROR data:", err.response?.data);
+      const status = err.response?.status;
+      const serverMsg =
+        (err.response?.data as any)?.message ??
+        (err.response?.data as any)?.error ??
+        err.message;
+
+      throw new Error(`POST /materials (${status ?? "no-status"}): ${serverMsg}`);
+    }
+    throw err;
+  }
+}
 

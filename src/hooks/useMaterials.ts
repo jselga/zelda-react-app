@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { getMaterials } from "../api/materials";
+import { createMaterial, getMaterials } from "../api/materials";
 import type { Material } from "../types/materials";
-
+import type { MaterialFormData } from "../schemas/materialSchema";
 export function useMaterials() {
     const [materials, setMaterials] = useState<Material[]>([]);
     const [loading, setLoading] = useState(false);
@@ -22,9 +22,22 @@ export function useMaterials() {
 
         load();
     }, []);
+    async function addMaterial(data: MaterialFormData):Promise<Material> {
+        try {
+            const created = await createMaterial({...data,category:"materials"});
+            setMaterials((prev) => [created, ...prev]);
+            setError(null);
+            return created; // o prev.concat(created)
+        } catch (err: unknown) {
+            const msg = getErrorMessage(err);
+            setError(msg);
+            throw new Error(msg)
+
+        }
+    }
     function getErrorMessage(error: unknown): string {
         if (error instanceof Error) return error.message;
         return "Error desconegut";
     }
-    return { materials, loading, error };
+    return { materials, addMaterial, loading, error };
 }

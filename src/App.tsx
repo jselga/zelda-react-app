@@ -3,16 +3,20 @@ import MaterialGrid from "./components/MaterialGrid";
 import MaterialModal from "./components/MaterialModal";
 import { useMaterials } from "./hooks/useMaterials";
 import type { Material } from "./types/materials";
-import { materialSchema } from "./schemas/materialSchema";
+import { type MaterialFormData } from "./schemas/materialSchema";
 
 function App() {
-  const { materials, loading, error } = useMaterials();
+  const { materials, addMaterial, loading, error } = useMaterials();
   const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(
     null,
   );
   const [modalMode, setModalMode] = useState<"view" | "edit" | "create" | null>(
     null,
   );
+  const closeModal = () => {
+    setSelectedMaterial(null);
+    setModalMode(null);
+  };
 
   return (
     <div>
@@ -35,12 +39,21 @@ function App() {
           setModalMode("view");
         }}
       />
-      {selectedMaterial && (
+
+      {modalMode && (
         <MaterialModal
           material={selectedMaterial}
           mode={modalMode}
-          onClose={() => setSelectedMaterial(null)}
+          onClose={closeModal}
           onRequestEdit={() => setModalMode("edit")}
+          onCreate={async (data: MaterialFormData) => {
+            try {
+              await addMaterial(data);
+              closeModal(); // aquí es tanca
+            } catch (e) {
+              console.log("Error: " + e); //no tanquem, deixem el modal obert i mostrem error
+            }
+          }}
         />
       )}
     </div>

@@ -13,7 +13,7 @@ type Props = {
   mode: "view" | "edit" | "create" | null;
   onClose: () => void;
   onCreate: (data: MaterialFormData) => Promise<void> | void;
-  onUpdate: (id: string, data: MaterialFormData) => Promise<void> | void;
+  // onUpdate: (id: string, data: MaterialFormData) => Promise<void> | void;
   onRequestEdit: () => void;
 };
 
@@ -22,7 +22,7 @@ export default function MaterialModal({
   mode,
   onClose,
   onCreate,
-  onUpdate,
+  // onUpdate,
   onRequestEdit,
 }: Props) {
   const isView = mode === "view";
@@ -42,9 +42,17 @@ export default function MaterialModal({
   useEffect(() => {
     reset(getMaterialDefaults(material));
   }, [material, mode, reset]);
+  const onInvalid = (formErrors: unknown) => {
+    console.log("FORM INVALID", formErrors);
+  };
   async function onSubmit(data: MaterialFormData) {
-    return;
+    console.log("SUBMIT DATA", data, "MODE:", mode);
+    if (isCreate) {
+      await onCreate(data);
+      return;
+    }
   }
+
   return (
     <>
       <div className="modal show d-block" tabIndex={-1}>
@@ -83,28 +91,66 @@ export default function MaterialModal({
                   </p>
                 </>
               ) : (
-                <form onSubmit={handleSubmit(onSubmit)} id="material-form">
+                <form
+                  onSubmit={handleSubmit(onSubmit, onInvalid)}
+                  id="material-form"
+                >
                   <div className="mb-3">
+                    <label className="form-label">ID</label>
+                    <input
+                      type="number"
+                      placeholder="ID oficial de BOTW"
+                      className="form-control"
+                      {...register("id_num")}
+                    />
+                    {errors.id_num && (
+                      <div className="text-danger mt-1">
+                        {errors.id_num.message}
+                      </div>
+                    )}
                     <label className="form-label">Nom</label>
                     <input className="form-control" {...register("name")} />
                     {errors.name && (
-                      <div className="text-danger mt-1">{errors.name.message}</div>
+                      <div className="text-danger mt-1">
+                        {errors.name.message}
+                      </div>
                     )}
                   </div>
 
                   <div className="mb-3">
                     <label className="form-label">Descripció</label>
-                    <textarea className="form-control" rows={4} {...register("description")} />
+                    <textarea
+                      className="form-control"
+                      rows={4}
+                      {...register("description")}
+                    />
                     {errors.description && (
-                      <div className="text-danger mt-1">{errors.description.message}</div>
+                      <div className="text-danger mt-1">
+                        {errors.description.message}
+                      </div>
                     )}
                   </div>
-
+                  <div className="mb-3">
+                    <label className="form-label">💗</label>
+                    <input
+                      type="number"
+                      step="0.5"
+                      className="form-control"
+                      {...register("hearts_recovered")}
+                    />
+                    {errors.hearts_recovered && (
+                      <div className="text-danger mt-1">
+                        {errors.hearts_recovered.message}
+                      </div>
+                    )}
+                  </div>
                   <div className="mb-3">
                     <label className="form-label">Imatge (URL)</label>
                     <input className="form-control" {...register("image")} />
                     {errors.image && (
-                      <div className="text-danger mt-1">{errors.image.message}</div>
+                      <div className="text-danger mt-1">
+                        {errors.image.message}
+                      </div>
                     )}
                   </div>
 
@@ -120,7 +166,14 @@ export default function MaterialModal({
               )}
 
               {(isEdit || isCreate) && (
-                <button className="btn btn-success">Guardar</button>
+                <button
+                  type="submit"
+                  form="material-form"
+                  className="btn btn-success"
+                >
+                  Guardar
+                </button>
+                // <button type="button"  className="btn btn-success" onClick={()=>console.log("click guardar")}>Guardar</button>
               )}
             </div>
           </div>
