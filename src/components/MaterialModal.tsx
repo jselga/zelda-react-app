@@ -46,9 +46,16 @@ export default function MaterialModal({
     console.log("FORM INVALID", formErrors);
   };
   async function onSubmit(data: MaterialFormData) {
+    const payload = {
+      ...data,
+      common_locations: data.common_locations_text
+        .split("\n")
+        .map((loc) => loc.trim())
+        .filter(Boolean),
+    };
     console.log("SUBMIT DATA", data, "MODE:", mode);
     if (isCreate) {
-      await onCreate(data);
+      await onCreate(payload);
       return;
     }
   }
@@ -87,7 +94,7 @@ export default function MaterialModal({
                   </p>
                   <p>
                     <b>Lugares Comunes: </b>{" "}
-                    {material?.common_locations.join(", ")}
+                    {material?.common_locations.join(",")}
                   </p>
                 </>
               ) : (
@@ -108,7 +115,7 @@ export default function MaterialModal({
                         {errors.id_num.message}
                       </div>
                     )}
-                    <label className="form-label">Nom</label>
+                    <label className="form-label">Nombre</label>
                     <input className="form-control" {...register("name")} />
                     {errors.name && (
                       <div className="text-danger mt-1">
@@ -118,7 +125,7 @@ export default function MaterialModal({
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Descripció</label>
+                    <label className="form-label">Descripción</label>
                     <textarea
                       className="form-control"
                       rows={4}
@@ -145,7 +152,34 @@ export default function MaterialModal({
                     )}
                   </div>
                   <div className="mb-3">
-                    <label className="form-label">Imatge (URL)</label>
+                    <label className="form-label">Cocina</label>
+                    <input
+                      className="form-control"
+                      {...register("cooking_effect")}
+                    />
+                    {errors.cooking_effect && (
+                      <div className="text-danger mt-1">
+                        {errors.cooking_effect.message}
+                      </div>
+                    )}
+                  </div>
+                  <div className="mb-3">
+                    <label className="form-label">Lugares Comunes</label>
+                    <textarea
+                      className="form-control"
+                      rows={4}
+                      {...register("common_locations_text")}
+                    />
+                    {errors.common_locations_text && (
+                      <div className="text-danger mt-1">
+                        {errors.common_locations_text.message} </div>
+                    )}
+                    <small className="form-text text-muted">
+                      Escribe cada lugar en una linea.
+                    </small>
+                  </div>
+                  <div className="mb-3">
+                    <label className="form-label">Imagen (URL)</label>
                     <input className="form-control" {...register("image")} />
                     {errors.image && (
                       <div className="text-danger mt-1">
@@ -153,8 +187,7 @@ export default function MaterialModal({
                       </div>
                     )}
                   </div>
-
-                  {/* Repeteix el patró pels altres 4 camps */}
+                  <div className="mb-3"></div>
                 </form>
               )}
             </div>

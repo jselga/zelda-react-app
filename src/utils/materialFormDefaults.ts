@@ -5,8 +5,8 @@ export function getMaterialDefaults(material: Material | null): MaterialFormData
     return {
         name: material?.name ?? "",
         description: material?.description ?? "",
-        common_locations: material?.common_locations ?? ["Unknown"],
-        cooking_effect: material?.cooking_effect ?? "none",
+        common_locations_text: material?.common_locations ? material.common_locations.join("\n"):"",
+        cooking_effect: material?.cooking_effect ?? "",
         hearts_recovered: material?.hearts_recovered ?? 0,
         id_num: material?.id_num ?? undefined,
         image: material?.image ?? "",
