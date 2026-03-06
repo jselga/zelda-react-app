@@ -8,14 +8,23 @@ type Props = {
 
 export function MaterialCard({material,onClick}: Props) {
   return (
-<div className="card h-100">
-  <img src={material.image} className="card-img-top" />
-  <div className="card-body">
-    <h5 className="card-title">{material.name}</h5>
-    <p className="card-text">{material.id_num}</p>
-    <a href="#" className="btn btn-primary" onClick={onClick}>Ver detalles</a>
-  </div>
-</div>
+<article className="material-card h-100" onClick={onClick}>
+
+      <div className="material-card-image-wrap">
+        
+        <img
+          src={material.image}
+          alt={material.name}
+          className="material-card-image"
+        />
+      </div>
+
+      <div className="p-3 text-center">
+        <p className="material-card-id mb-1">{material.id_num}</p>
+        <h3 className="material-card-title">{material.name}</h3>
+      </div>
+
+    </article>
   )
 }
 

@@ -4,6 +4,7 @@ import MaterialModal from "./components/MaterialModal";
 import { useMaterials } from "./hooks/useMaterials";
 import type { Material } from "./types/materials";
 import { type MaterialFormData } from "./schemas/materialSchema";
+import "./styles/theme.css";
 
 function App() {
   const {
@@ -26,10 +27,15 @@ function App() {
   };
 
   return (
-    <div>
-      <h1>Zelda BOTW Materials</h1>
+     <div className="app-shell min-vh-100 py-4">
+      <div className="container">
+        <header className="app-header mb-4">
+          <div>
+            <p className="app-kicker mb-1">Sheika Stone</p>
+            <h1 className="app-title mb-0">Materials</h1>
+          </div>
       <button
-        className="btn btn-primary mb-3"
+        className="btn btn-info mb-3"
         onClick={() => {
           setSelectedMaterial(null);
           setModalMode("create");
@@ -37,6 +43,7 @@ function App() {
       >
         Nou material
       </button>
+      </header>
       {loading && <p>Loading...</p>}
       {error && <p style={{ color: "red" }}>{error}</p>}
       <MaterialGrid
@@ -46,6 +53,7 @@ function App() {
           setModalMode("view");
         }}
       />
+</div>
 
       {modalMode && (
         <MaterialModal
