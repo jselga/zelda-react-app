@@ -6,7 +6,8 @@ import type { Material } from "./types/materials";
 import { type MaterialFormData } from "./schemas/materialSchema";
 
 function App() {
-  const { materials, addMaterial, loading, error } = useMaterials();
+  const { materials, addMaterial, editMaterialById, loading, error } =
+    useMaterials();
   const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(
     null,
   );
@@ -51,7 +52,15 @@ function App() {
               await addMaterial(data);
               closeModal(); // aquí es tanca
             } catch (e) {
-              console.log("Error: " + e); //no tanquem, deixem el modal obert i mostrem error
+              console.log("CREATE Error: " + e); //no tanquem, deixem el modal obert i mostrem error
+            }
+          }}
+          onUpdate={async (id: string, data: MaterialFormData) => {
+            try {
+              await editMaterialById(id, data);
+              closeModal();
+            } catch (e) {
+              console.log("UPDATE Error: " + e);
             }
           }}
         />

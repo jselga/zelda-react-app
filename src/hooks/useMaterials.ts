@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { createMaterial, getMaterials } from "../api/materials";
+import { createMaterial, getMaterials, updateMaterial } from "../api/materials";
 import type { Material } from "../types/materials";
 import type { MaterialFormData } from "../schemas/materialSchema";
+import { formToPayload } from "../utils/materialMapper";
 export function useMaterials() {
     const [materials, setMaterials] = useState<Material[]>([]);
     const [loading, setLoading] = useState(false);
@@ -22,12 +23,13 @@ export function useMaterials() {
 
         load();
     }, []);
-    async function addMaterial(data: MaterialFormData):Promise<Material> {
+    async function addMaterial(data: MaterialFormData): Promise<Material> {
         try {
-            const created = await createMaterial({...data,category:"materials"});
-            setMaterials((prev) => [created, ...prev]);
+            const payload = formToPayload(data)
+            const created = await createMaterial(payload);
+            setMaterials((prev) => [...prev, created]);
             setError(null);
-            return created; // o prev.concat(created)
+            return created;
         } catch (err: unknown) {
             const msg = getErrorMessage(err);
             setError(msg);
@@ -35,9 +37,22 @@ export function useMaterials() {
 
         }
     }
+    async function editMaterialById(id: number, data: MaterialFormData): Promise<Material> {
+        try {
+            const payload = formToPayload(data)
+            const updated = await updateMaterial(id, payload);
+            setMaterials((prev) => prev.map((material) => (material.id_num) === id ? updated : material));
+            setError(null);
+            return updated;
+        } catch (err: unknown) {
+            const msg = getErrorMessage(err);
+            setError(msg);
+            throw new Error(msg)
+        }
+    }
     function getErrorMessage(error: unknown): string {
         if (error instanceof Error) return error.message;
         return "Error desconegut";
     }
-    return { materials, addMaterial, loading, error };
+    return { materials, addMaterial, editMaterialById, loading, error };
 }

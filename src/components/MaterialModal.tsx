@@ -13,7 +13,7 @@ type Props = {
   mode: "view" | "edit" | "create" | null;
   onClose: () => void;
   onCreate: (data: MaterialFormData) => Promise<void> | void;
-  // onUpdate: (id: string, data: MaterialFormData) => Promise<void> | void;
+  onUpdate: (id: number, data: MaterialFormData) => Promise<void> | void;
   onRequestEdit: () => void;
 };
 
@@ -22,7 +22,7 @@ export default function MaterialModal({
   mode,
   onClose,
   onCreate,
-  // onUpdate,
+  onUpdate,
   onRequestEdit,
 }: Props) {
   const isView = mode === "view";
@@ -46,16 +46,20 @@ export default function MaterialModal({
     console.log("FORM INVALID", formErrors);
   };
   async function onSubmit(data: MaterialFormData) {
-    const payload = {
-      ...data,
-      common_locations: data.common_locations_text
-        .split("\n")
-        .map((loc) => loc.trim())
-        .filter(Boolean),
-    };
+    // const payload = {
+    //   ...data,
+    //   common_locations: data.common_locations_text
+    //     .split("\n")
+    //     .map((loc) => loc.trim())
+    //     .filter(Boolean),
+    // };
     console.log("SUBMIT DATA", data, "MODE:", mode);
     if (isCreate) {
-      await onCreate(payload);
+      await onCreate(data);
+      return;
+    }
+    if (isEdit && material) {
+      await onUpdate(material?.id_num, data);
       return;
     }
   }
@@ -172,7 +176,8 @@ export default function MaterialModal({
                     />
                     {errors.common_locations_text && (
                       <div className="text-danger mt-1">
-                        {errors.common_locations_text.message} </div>
+                        {errors.common_locations_text.message}{" "}
+                      </div>
                     )}
                     <small className="form-text text-muted">
                       Escribe cada lugar en una linea.
