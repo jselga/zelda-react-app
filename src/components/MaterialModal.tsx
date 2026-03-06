@@ -72,7 +72,7 @@ export default function MaterialModal({
         <div className="modal-dialog">
           <div className="modal-content">
             <div className="modal-header">
-              <h5 className="modal-title">
+              <h5 className="modal-title hylia-text text-gold">
                 {isView && material?.name}
                 {isEdit && `Editar ${material?.name}`}
                 {isCreate && "Crear nou material"}
@@ -83,11 +83,11 @@ export default function MaterialModal({
             <div className="modal-body">
               {isView ? (
                 <>
-                  <p className="text-danger">{material?.id_num}</p>
+                  <p className="hylia-text text-danger">{material?.id_num}</p>
                   <img src={material?.image} className="img-fluid mb-3" />
                   <p>{material?.description}</p>
                   <p>
-                    <b>Cocina: </b>
+                    <b className="hylia-text text-gold">Cocina: </b>
                     {material?.cooking_effect}
                   </p>
                   <p>
@@ -99,7 +99,7 @@ export default function MaterialModal({
                     {material?.hearts_recovered}
                   </p>
                   <p>
-                    <b>Lugares Comunes: </b>{" "}
+                    <b className="hylia-text text-gold"> Lugares Comunes: </b>{" "}
                     {material?.common_locations.join(",")}
                   </p>
                 </>

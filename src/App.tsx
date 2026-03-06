@@ -32,10 +32,10 @@ function App() {
         <header className="app-header mb-4">
           <div>
             <p className="app-kicker mb-1">Sheika Stone</p>
-            <h1 className="app-title mb-0">Materials</h1>
+            <h1 className="app-title mb-0 hylia-text text-gold">Materials</h1>
           </div>
       <button
-        className="btn btn-info mb-3"
+        className="btn btn-secondary mb-3 hylia-text text-gold"
         onClick={() => {
           setSelectedMaterial(null);
           setModalMode("create");

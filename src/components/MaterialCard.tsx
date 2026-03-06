@@ -20,8 +20,8 @@ export function MaterialCard({material,onClick}: Props) {
       </div>
 
       <div className="p-3 text-center">
-        <p className="material-card-id mb-1">{material.id_num}</p>
-        <h3 className="material-card-title">{material.name}</h3>
+        <p className="material-card-id mb-1 hylia-text">{material.id_num}</p>
+        <h3 className="material-card-title hylia-text text-gold">{material.name}</h3>
       </div>
 
     </article>
