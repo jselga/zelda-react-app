@@ -13,7 +13,7 @@ type Props = {
   mode: "view" | "edit" | "create" | null;
   onClose: () => void;
   onCreate: (data: MaterialFormData) => Promise<void> | void;
-  onUpdate: (id: number, data: MaterialFormData) => Promise<void> | void;
+  onUpdate: (id: string, data: MaterialFormData) => Promise<void> | void;
   onRequestEdit: () => void;
 };
 

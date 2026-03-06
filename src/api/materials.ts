@@ -47,7 +47,7 @@ export const createMaterial = async (material: MaterialPayload): Promise<Materia
   }
 }
 //PUT
-export const updateMaterial = async (id: number, material: MaterialPayload): Promise<Material> => {
+export const updateMaterial = async (id: string, material: MaterialPayload): Promise<Material> => {
   try {
     const res = await zeldaapi.put(`/materials/${id}`, material);
     return res.data;

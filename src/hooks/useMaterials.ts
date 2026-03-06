@@ -37,11 +37,11 @@ export function useMaterials() {
 
         }
     }
-    async function editMaterialById(id: number, data: MaterialFormData): Promise<Material> {
+    async function editMaterialById(id: string, data: MaterialFormData): Promise<Material> {
         try {
             const payload = formToPayload(data)
             const updated = await updateMaterial(id, payload);
-            setMaterials((prev) => prev.map((material) => (material.id_num) === id ? updated : material));
+            setMaterials((prev) => prev.map((material) => (material._id) === id ? updated : material));
             setError(null);
             return updated;
         } catch (err: unknown) {
