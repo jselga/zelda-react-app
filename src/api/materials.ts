@@ -1,5 +1,4 @@
 import axios from 'axios';
-import type { MaterialFormData } from '../schemas/materialSchema';
 import type { Material } from '../types/materials';
 import { zeldaapi } from './zeldaApi';
 import type { MaterialPayload } from '../types/materialPayload';
@@ -49,7 +48,7 @@ export const createMaterial = async (material: MaterialPayload): Promise<Materia
 //PUT
 export const updateMaterial = async (id: string, material: MaterialPayload): Promise<Material> => {
   try {
-    const res = await zeldaapi.put(`/materials/${id}`, material);
+    const res = await zeldaapi.put(`/materials/db/${id}`, material);
     return res.data;
   } catch (err: unknown) {
     if (axios.isAxiosError(err)) {
@@ -65,4 +64,8 @@ export const updateMaterial = async (id: string, material: MaterialPayload): Pro
     }
     throw err;
   }
+}
+//DELETE
+export const deleteMaterial = async (id: string): Promise<void> => {
+  await zeldaapi.delete(`/materials/db/${id}`)
 }

@@ -14,6 +14,7 @@ type Props = {
   onClose: () => void;
   onCreate: (data: MaterialFormData) => Promise<void> | void;
   onUpdate: (id: string, data: MaterialFormData) => Promise<void> | void;
+  onDelete: (id: string) => Promise<void> | void;
   onRequestEdit: () => void;
 };
 
@@ -23,6 +24,7 @@ export default function MaterialModal({
   onClose,
   onCreate,
   onUpdate,
+  onDelete,
   onRequestEdit,
 }: Props) {
   const isView = mode === "view";
@@ -59,7 +61,7 @@ export default function MaterialModal({
       return;
     }
     if (isEdit && material) {
-      await onUpdate(material?.id_num, data);
+      await onUpdate(material?._id, data);
       return;
     }
   }
@@ -212,6 +214,21 @@ export default function MaterialModal({
                   Guardar
                 </button>
                 // <button type="button"  className="btn btn-success" onClick={()=>console.log("click guardar")}>Guardar</button>
+              )}
+              {material && (mode === "view" || mode === "edit") && (
+                <button
+                  type="button"
+                  className="btn btn-danger me-auto"
+                  onClick={async () => {
+                    const confirmDelete = window.confirm(
+                      `Segur que vols eliminar "${material.name}"?`,
+                    );
+                    if (!confirmDelete) return;
+                    await onDelete(material._id);
+                  }}
+                >
+                  Eliminar
+                </button>
               )}
             </div>
           </div>

@@ -6,8 +6,14 @@ import type { Material } from "./types/materials";
 import { type MaterialFormData } from "./schemas/materialSchema";
 
 function App() {
-  const { materials, addMaterial, editMaterialById, loading, error } =
-    useMaterials();
+  const {
+    materials,
+    addMaterial,
+    editMaterialById,
+    removeMaterial,
+    loading,
+    error,
+  } = useMaterials();
   const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(
     null,
   );
@@ -61,6 +67,14 @@ function App() {
               closeModal();
             } catch (e) {
               console.log("UPDATE Error: " + e);
+            }
+          }}
+          onDelete={async (id: string) => {
+            try {
+              await removeMaterial(id);
+              closeModal();
+            } catch (e) {
+              console.log("DELETE Error: " + e);
             }
           }}
         />
