@@ -41,7 +41,7 @@ function App() {
           setModalMode("create");
         }}
       >
-        Nou material
+       Crear material
       </button>
       </header>
       {loading && <p>Loading...</p>}

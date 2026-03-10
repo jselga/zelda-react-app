@@ -35,7 +35,7 @@ export default function MaterialModal({
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<MaterialFormData>({
     resolver: zodResolver(materialSchema),
     defaultValues: getMaterialDefaults(material),
@@ -48,13 +48,6 @@ export default function MaterialModal({
     console.log("FORM INVALID", formErrors);
   };
   async function onSubmit(data: MaterialFormData) {
-    // const payload = {
-    //   ...data,
-    //   common_locations: data.common_locations_text
-    //     .split("\n")
-    //     .map((loc) => loc.trim())
-    //     .filter(Boolean),
-    // };
     console.log("SUBMIT DATA", data, "MODE:", mode);
     if (isCreate) {
       await onCreate(data);
@@ -66,13 +59,11 @@ export default function MaterialModal({
     }
   }
 
-
-
   return (
     <>
       <div className="modal show d-block" tabIndex={-1}>
         <div className="modal-dialog modal-lg modal-dialog-centered">
-          <div className="modal-content">
+          <div className="modal-content material-modal-content">
             <div className="modal-header">
               <h5 className="modal-title hylia-text text-gold">
                 {isView && material?.name}
@@ -82,11 +73,11 @@ export default function MaterialModal({
 
               <button type="button" className="btn-close" onClick={onClose} />
             </div>
-            <div className="modal-body">
+            <div className="modal-body ">
               {isView ? (
                 <>
                   <p className="hylia-text text-danger">{material?.id_num}</p>
-                  <img src={material?.image} className="img-fluid mb-3" />
+                  <img src={material?.image} className="material-modal-image mb-3" />
                   <p>{material?.description}</p>
                   <p>
                     <b className="hylia-text text-gold">Cocina: </b>
@@ -106,99 +97,10 @@ export default function MaterialModal({
                   </p>
                 </>
               ) : (
-                // <form
-                //   onSubmit={handleSubmit(onSubmit, onInvalid)}
-                //   id="material-form"
-                // >
-                //   <div className="mb-3">
-                //     <label className="form-label">ID</label>
-                //     <input
-                //       type="number"
-                //       placeholder="ID oficial de BOTW"
-                //       className="form-control"
-                //       {...register("id_num")}
-                //     />
-                //     {errors.id_num && (
-                //       <div className="text-danger mt-1">
-                //         {errors.id_num.message}
-                //       </div>
-                //     )}
-                //     <label className="form-label">Nombre</label>
-                //     <input className="form-control" {...register("name")} />
-                //     {errors.name && (
-                //       <div className="text-danger mt-1">
-                //         {errors.name.message}
-                //       </div>
-                //     )}
-                //   </div>
-
-                //   <div className="mb-3">
-                //     <label className="form-label">Descripción</label>
-                //     <textarea
-                //       className="form-control"
-                //       rows={4}
-                //       {...register("description")}
-                //     />
-                //     {errors.description && (
-                //       <div className="text-danger mt-1">
-                //         {errors.description.message}
-                //       </div>
-                //     )}
-                //   </div>
-                //   <div className="mb-3">
-                //     <label className="form-label">💗</label>
-                //     <input
-                //       type="number"
-                //       step="0.5"
-                //       className="form-control"
-                //       {...register("hearts_recovered")}
-                //     />
-                //     {errors.hearts_recovered && (
-                //       <div className="text-danger mt-1">
-                //         {errors.hearts_recovered.message}
-                //       </div>
-                //     )}
-                //   </div>
-                //   <div className="mb-3">
-                //     <label className="form-label">Cocina</label>
-                //     <input
-                //       className="form-control"
-                //       {...register("cooking_effect")}
-                //     />
-                //     {errors.cooking_effect && (
-                //       <div className="text-danger mt-1">
-                //         {errors.cooking_effect.message}
-                //       </div>
-                //     )}
-                //   </div>
-                //   <div className="mb-3">
-                //     <label className="form-label">Lugares Comunes</label>
-                //     <textarea
-                //       className="form-control"
-                //       rows={4}
-                //       {...register("common_locations_text")}
-                //     />
-                //     {errors.common_locations_text && (
-                //       <div className="text-danger mt-1">
-                //         {errors.common_locations_text.message}{" "}
-                //       </div>
-                //     )}
-                //     <small className="form-text text-muted">
-                //       Escribe cada lugar en una linea.
-                //     </small>
-                //   </div>
-                //   <div className="mb-3">
-                //     <label className="form-label">Imagen (URL)</label>
-                //     <input className="form-control" {...register("image")} />
-                //     {errors.image && (
-                //       <div className="text-danger mt-1">
-                //         {errors.image.message}
-                //       </div>
-                //     )}
-                //   </div>
-                //   <div className="mb-3"></div>
-                // </form>
-                <form id="material-form" onSubmit={handleSubmit(onSubmit,onInvalid)}>
+                <form
+                  id="material-form"
+                  onSubmit={handleSubmit(onSubmit, onInvalid)}
+                >
                   <div className="row g-4">
                     <div className="col-12 col-lg-4">
                       <div className="detail-side-panel h-100">
@@ -211,11 +113,11 @@ export default function MaterialModal({
                             className="form-control"
                             {...register("id_num")}
                           />
-                                              {errors.id_num && (
-                      <div className="text-danger mt-1">
-                        {errors.id_num.message}
-                      </div>
-                    )}
+                          {errors.id_num && (
+                            <div className="text-danger mt-1">
+                              {errors.id_num.message}
+                            </div>
+                          )}
                         </div>
 
                         <div className="mb-3">
@@ -230,15 +132,21 @@ export default function MaterialModal({
                               valueAsNumber: true,
                             })}
                           />
+                          {errors.hearts_recovered && (
+                            <div className="text-danger mt-1">
+                              {errors.hearts_recovered.message}
+                            </div>
+                          )}
                         </div>
-                            {im}
-                        {/* <div className="detail-image-panel text-center">
-                          <img
-                            src=
-                            alt="Preview"
-                            className="img-fluid"
-                          />
-                        </div> */}
+                        {isEdit && (
+                          <div className="detail-image-panel text-center">
+                            <img
+                              src={material?.image}
+                              alt="Preview"
+                              className="img-fluid"
+                            />
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -248,19 +156,27 @@ export default function MaterialModal({
                           Nombre
                         </label>
                         <input className="form-control" {...register("name")} />
+                        {errors.name && (
+                          <div className="text-danger mt-1">
+                            {errors.name.message}
+                          </div>
+                        )}
+
+                        <div className="mb-3">
+                          <label className="form-label form-label-zelda">
+                            Cocina
+                          </label>
+                          <input
+                            className="form-control"
+                            {...register("cooking_effect")}
+                          />
+                          {errors.cooking_effect && (
+                            <div className="text-danger mt-1">
+                              {errors.cooking_effect.message}
+                            </div>
+                          )}
+                        </div>
                       </div>
-
-                      <div className="mb-3">
-                        <label className="form-label form-label-zelda">
-                          Cocina
-                        </label>
-                        <input
-                          className="form-control"
-                          {...register("cooking_effect")}
-                        />
-                      </div>
-
-
 
                       <div className="mb-3">
                         <label className="form-label form-label-zelda">
@@ -271,6 +187,11 @@ export default function MaterialModal({
                           rows={3}
                           {...register("common_locations_text")}
                         />
+                        {errors.common_locations_text && (
+                          <div className="text-danger mt-1">
+                            {errors.common_locations_text.message}{" "}
+                          </div>
+                        )}
                         <div className="form-text">
                           Escribe cada lugar en una línea.
                         </div>
@@ -285,8 +206,13 @@ export default function MaterialModal({
                           rows={5}
                           {...register("description")}
                         />
+                        {errors.description && (
+                          <div className="text-danger mt-1">
+                            {errors.description.message}
+                          </div>
+                        )}
                       </div>
-                                            <div className="mb-3">
+                      <div className="mb-3">
                         <label className="form-label form-label-zelda">
                           Imagen (URL)
                         </label>
@@ -294,6 +220,11 @@ export default function MaterialModal({
                           className="form-control"
                           {...register("image")}
                         />
+                        {errors.image && (
+                          <div className="text-danger mt-1">
+                            {errors.image.message}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
