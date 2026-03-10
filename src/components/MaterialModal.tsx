@@ -7,6 +7,7 @@ import type { Material } from "../types/materials";
 import { getMaterialDefaults } from "../utils/materialFormDefaults";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
+import HeartsDisplay from "./HeartsDisplay";
 
 type Props = {
   material: Material | null;
@@ -83,14 +84,13 @@ export default function MaterialModal({
                     <b className="hylia-text text-gold">Cocina: </b>
                     {material?.cooking_effect}
                   </p>
+                  {material?.hearts_recovered ?(
                   <p>
-                    {(material?.hearts_recovered ?? 0) == 0 ? (
-                      <b>💔</b>
-                    ) : (
-                      <b>♥️</b>
-                    )}{" "}
-                    {material?.hearts_recovered}
+                     <span className="hylia-text text-gold">Corazones:</span>{" "}
+                     <HeartsDisplay value={material?.hearts_recovered ?? 0} />
                   </p>
+                  ):("")}
+                
                   <p>
                     <b className="hylia-text text-gold"> Lugares Comunes: </b>{" "}
                     {material?.common_locations.join(",")}
